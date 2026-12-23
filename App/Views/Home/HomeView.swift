@@ -26,8 +26,13 @@ struct HomeView: View {
             }
             .background(CinemaTheme.obsidianBackground.ignoresSafeArea())
             .navigationBarHidden(true)
-            .navigationDestination(item: $selectedVod) { vod in
-                VodDetailView(vod: vod, site: appState.activeSite)
+            .navigationDestination(isPresented: Binding(
+                get: { selectedVod != nil },
+                set: { if !$0 { selectedVod = nil } }
+            )) {
+                if let vod = selectedVod {
+                    VodDetailView(vod: vod, site: appState.activeSite)
+                }
             }
             .sheet(isPresented: $showSitePicker) {
                 sitePickerSheet

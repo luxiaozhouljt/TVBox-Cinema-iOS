@@ -64,16 +64,26 @@ private struct LibraryContentView: View {
             }
             .background(CinemaTheme.obsidianBackground.ignoresSafeArea())
             .navigationBarHidden(true)
-            .navigationDestination(item: $selectedVod) { vod in
-                VodDetailView(vod: vod, site: appState.activeSite)
+            .navigationDestination(isPresented: Binding(
+                get: { selectedVod != nil },
+                set: { if !$0 { selectedVod = nil } }
+            )) {
+                if let vod = selectedVod {
+                    VodDetailView(vod: vod, site: appState.activeSite)
+                }
             }
-            .navigationDestination(item: $selectedOfflineTarget) { target in
-                VodDetailView(
-                    vod: target.vod,
-                    site: appState.activeSite,
-                    offlineOverrideURL: target.localURL,
-                    offlineOverrideTitle: "\(target.episodeTitle)（离线）"
-                )
+            .navigationDestination(isPresented: Binding(
+                get: { selectedOfflineTarget != nil },
+                set: { if !$0 { selectedOfflineTarget = nil } }
+            )) {
+                if let target = selectedOfflineTarget {
+                    VodDetailView(
+                        vod: target.vod,
+                        site: appState.activeSite,
+                        offlineOverrideURL: target.localURL,
+                        offlineOverrideTitle: "\(target.episodeTitle)（离线）"
+                    )
+                }
             }
         }
         .onAppear {

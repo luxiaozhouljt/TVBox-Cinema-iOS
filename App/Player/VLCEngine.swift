@@ -4,7 +4,7 @@ import UIKit
 import TVBoxCore
 
 #if canImport(VLCKitSPM)
-import VLCKitSPM
+@preconcurrency import VLCKitSPM
 #endif
 
 /// Container view for VLC drawable that strictly enforces non-stretching Aspect Fit / Aspect Fill.
