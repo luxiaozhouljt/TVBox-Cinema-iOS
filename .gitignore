@@ -1,0 +1,18 @@
+# Generated Xcode project (always regenerated from project.yml via XcodeGen)
+*.xcodeproj
+*.xcworkspace
+
+# SwiftPM & Xcode build artifacts
+.build/
+.swiftpm/
+build/
+DerivedData/
+Packages/TVBoxCore/.build/
+Packages/TVBoxCore/.swiftpm/
+
+# macOS & Windows metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.ipa
+*.xcarchive

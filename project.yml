@@ -1,0 +1,66 @@
+name: TVBoxCinema
+options:
+  bundleIdPrefix: com.tvboxcinema
+  minimumXcodeGenVersion: "2.35"
+  deploymentTarget:
+    iOS: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_BITCODE: NO
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+
+packages:
+  TVBoxCore:
+    path: Packages/TVBoxCore
+  VLCKitSPM:
+    url: https://github.com/tylerjonesio/vlckit-spm.git
+    from: 3.6.0
+
+targets:
+  TVBoxCinema:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: TVBoxCore
+        product: TVBoxCore
+      - package: VLCKitSPM
+        product: VLCKitSPM
+    settings:
+      base:
+        PRODUCT_NAME: TVBoxCinema
+        PRODUCT_BUNDLE_IDENTIFIER: com.tvboxcinema.ios
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+        SWIFT_EMIT_LOC_STRINGS: NO
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+
+schemes:
+  TVBoxCinema:
+    build:
+      targets:
+        TVBoxCinema: all
+    run:
+      config: Debug
+    archive:
+      config: Release
